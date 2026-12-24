@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sole & Staff — Sneakers, Corporate Shoes & More</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark">SOLE<span class="brand-dot">&</span>STUFF</span>
+    <span class="brand-tagline">Footwear for every step of the day</span>
+  </div>
+
+  <nav class="main-nav">
+    <a href="#shop" data-filter="all">All</a>
+    <a href="#shop" data-filter="sneakers">Sneakers</a>
+    <a href="#shop" data-filter="corporate">Corporate</a>
+    <a href="#shop" data-filter="casual">Casual</a>
+  </nav>
+
+  <button class="cart-toggle" id="cartToggle" aria-label="Open cart">
+    <svg class="icon-shoe-mini" viewBox="0 0 200 100" aria-hidden="true">
+      <path d="M10,80 C10,90 20,95 35,95 L150,95 C170,95 185,85 190,70 C192,60 185,55 175,55 L160,55 C150,55 145,50 140,40 C135,25 120,15 100,15 C85,15 75,20 65,28 C55,36 45,40 35,42 C20,45 10,55 10,70 Z" />
+    </svg>
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">New season drop</p>
+    <h1>Built for the<br>boardroom <span class="accent">and</span><br>the block.</h1>
+    <p class="hero-sub">From courtside sneakers to polished Oxfords — Sole &amp; Staff stocks shoes for whatever your day demands.</p>
+    <a href="#shop" class="btn-primary">Shop the collection</a>
+  </div>
+
+  <div class="hero-art">
+    <svg class="icon-shoe-hero" viewBox="0 0 200 100" aria-hidden="true">
+      <path id="heroShoePath" d="M10,80 C10,90 20,95 35,95 L150,95 C170,95 185,85 190,70 C192,60 185,55 175,55 L160,55 C150,55 145,50 140,40 C135,25 120,15 100,15 C85,15 75,20 65,28 C55,36 45,40 35,42 C20,45 10,55 10,70 Z" />
+      <path class="lace" d="M75,30 L95,45" />
+      <path class="lace" d="M85,24 L105,40" />
+      <path class="lace" d="M95,19 L115,36" />
+    </svg>
+  </div>
+</section>
+
+<!-- ===== SHOP ===== -->
+<section class="shop" id="shop">
+  <div class="shop-heading">
+    <h2>The Lineup</h2>
+    <div class="stitch-divider"></div>
+  </div>
+
+  <div class="filter-tabs" id="filterTabs">
+    <button class="tab active" data-filter="all">All</button>
+    <button class="tab" data-filter="sneakers">Sneakers</button>
+    <button class="tab" data-filter="corporate">Corporate</button>
+    <button class="tab" data-filter="casual">Casual</button>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+
+<footer class="site-footer">
+  <span class="brand-mark small">SOLE<span class="brand-dot">&</span>STAFF</span>
+  <p>&copy; 2026 Sole &amp; Staff. Stitched with care.</p>
+</footer>
+
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="close-btn" id="closeCart">&times;</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <p class="empty-cart" id="emptyCartMsg">Your cart is empty — go lace up.</p>
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cartSubtotal">$0.00</span>
+    </div>
+    <button class="btn-primary full-width" id="checkoutBtn" disabled>Checkout</button>
+  </div>
+</aside>
+
+
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal" id="checkoutModal">
+
+    <div class="modal-step" id="formStep">
+      <div class="modal-header">
+        <h3>Checkout</h3>
+        <button class="close-btn" id="closeCheckout">&times;</button>
+      </div>
+
+      <form id="checkoutForm">
+        <label>Full name
+          <input type="text" required placeholder="Ada Okafor">
+        </label>
+        <label>Email
+          <input type="email" required placeholder="ada@email.com">
+        </label>
+        <label>Delivery address
+          <input type="text" required placeholder="14 Admiralty Way, Lekki">
+        </label>
+        <div class="field-row">
+          <label>City
+            <input type="text" required placeholder="Lagos">
+          </label>
+          <label>Postal code
+            <input type="text" placeholder="101233">
+          </label>
+        </div>
+        <label>Card number
+          <input type="text" required placeholder="4242 4242 4242 4242" maxlength="19">
+        </label>
+        <div class="field-row">
+          <label>Expiry
+            <input type="text" required placeholder="MM/YY">
+          </label>
+          <label>CVC
+            <input type="text" required placeholder="123" maxlength="4">
+          </label>
+        </div>
+
+        <div class="modal-total">
+          <span>Total due</span>
+          <span id="modalTotal">$0.00</span>
+        </div>
+
+        <button type="submit" class="btn-primary full-width">Place order</button>
+      </form>
+    </div>
+
+    <div class="modal-step" id="confirmStep" style="display:none;">
+      <svg class="icon-shoe-confirm" viewBox="0 0 200 100" aria-hidden="true">
+        <path d="M10,80 C10,90 20,95 35,95 L150,95 C170,95 185,85 190,70 C192,60 185,55 175,55 L160,55 C150,55 145,50 140,40 C135,25 120,15 100,15 C85,15 75,20 65,28 C55,36 45,40 35,42 C20,45 10,55 10,70 Z" />
+      </svg>
+      <h3>Order confirmed</h3>
+      <p>Order <strong id="orderNumber"></strong> is laced up and on its way.</p>
+      <p class="confirm-sub">A receipt has been sent to your email.</p>
+      <button class="btn-primary" id="continueShoppingBtn">Continue shopping</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="store.js"></script>
+</body>
+</html>
